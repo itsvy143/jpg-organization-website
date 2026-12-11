@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Browse sample activities and filter by category and status."
+    />
+    <meta name="theme-color" content="#142d4e" />
+    <title>Activities | JPG Organization</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Poppins:wght@500;600;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/main.js" defer></script>
+    <script src="js/activities.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="index.html" aria-label="JPG home"
+          ><img
+            src="assets/images/logo-placeholder.svg" alt=""width="44"height="44"/> <!-- Logo -->
+        <span>Junior Programmers Guild<span class="brand-subtitle">Student Organization</span></span>
+      </a>
+        <button
+          type="button"
+          class="menu-toggle"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+          aria-label="Open navigation"></button>
+        
+          <span></span><span></span><span></span>
+        </button>
+        <nav id="primary-nav" class="primary-nav" aria-label="Main navigation">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="officers.html">Officers</a>
+          <a href="activities.html" aria-current="page">Activities</a>
+          <a href="news.html">News &amp; Updates</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <section class="page-hero">
+        <div class="container">
+          <p class="eyebrow">Take part</p>
+          <h1>Activities that bring people together</h1>
+        </div>
+      </section>
+      <section class="section soft">
+        <div class="container two-col">
+          <div>
+            <p class="eyebrow">Featured</p>
+            <h2>IT Month Celebration</h2>
+            <p>
+              <strong>When:</strong> December 1-4, 2026<br /><strong
+                >Where:</strong
+              >
+              IT Department
+            </p>
+            <a class="button" href="#activity-list">Browse activities ↓</a>
+          </div>
+          <img
+            src="assets/activities/leadership.svg" alt="IT Month Celebration"/> <!-- IT Month -->
+        </div>
+      </section>
+      <section class="section" id="activity-list">
+        <div class="container">
+          <p class="eyebrow">Directory</p>
+          <h2>Find an activity</h2>
+          <div class="filters">
+            <label
+              >Search activities<input
+                id="activity-search"
+                type="search"
+                placeholder="Search activities..." /></label
+            ><label
+              >Category<select id="activity-category">
+                <option value="all">All categories</option>
+                <option>Leadership</option>
+                <option>Community</option>
+                <option>Orientation</option>
+                <option>Organization</option>
+              </select></label
+            ><label
+              >Status<select id="activity-status">
+                <option value="all">All statuses</option>
+                <option>Upcoming</option>
+                <option>Completed</option>
+              </select></label
+            ><button type="button" id="activity-reset" class="button secondary">
+              Clear filters
+            </button>
+          </div>
+          <p id="activity-count" aria-live="polite"></p>
+          <div id="activity-grid" class="cards"></div>
+          <div id="activity-empty" class="callout" hidden>
+            <h3>No matching activities</h3>
+            <p>Adjust your search or filters.</p>
+          </div>
+        </div>
+      </section>
+      <section class="section soft">
+        <div class="container">
+          <p class="eyebrow">Highlights</p>
+          <h2>Gallery</h2>
+          <div class="gallery-grid">
+            <button
+              type="button"
+              class="gallery-item"
+              data-gallery-src="assets/activities/community.svg" data-gallery-alt="JPG Booth"> <!-- JPG Booth-->
+              <img 
+                src="assets/activities/community.svg" alt="JPG Booth"/> <!-- JPG Booth-->
+              <span>JPG Booth</span>
+            </button>
+            <button
+              type="button"
+              class="gallery-item"
+              data-gallery-src="assets/activities/assembly.svg" 
+              data-gallery-alt="Mr. & Ms. EVSU CC" > <!-- Mr. & Ms. EVSU CC-->
+              <img
+                src="assets/activities/assembly.svg" 
+                alt="Mr. & Ms. EVSU CC"/> <!-- Mr. & Ms. EVSU CC-->
+              <span>Mr. & Ms. EVSU CC</span>
+            </button>
+            <button
+              type="button"
+              class="gallery-item"
+              data-gallery-src="assets/activities/outreach.svg" 
+              data-gallery-alt="IT Month Celebration"> <!-- IT Month Celebration-->
+              <img
+                src="assets/activities/outreach.svg" alt="IT Month Celebration" /> <!-- IT Month Celebration-->
+             <span>IT Month Celebration</span>
+            </button>
+          </div>
+          <div
+            id="lightbox"
+            class="lightbox"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Image viewer"
+            hidden
+          >
+            <button
+              type="button"
+              class="lightbox-close"
+              aria-label="Close image viewer"
+            >
+              ×</button
+            ><button
+              type="button"
+              class="lightbox-prev"
+              aria-label="Previous image"
+            >
+              ‹
+            </button>
+            <figure>
+              <img src="assets/images/campus-community.svg" alt="" /> <!-- Campus Community-->
+              <figcaption></figcaption>
+            </figure>
+            <button type="button" class="lightbox-next" aria-label="Next image">
+              ›
+            </button>
+          </div>
+        </div>
+      </section>
+      <dialog id="activity-dialog" class="detail-dialog">
+        <button type="button" data-dialog-close aria-label="Close details">
+          ×</button
+        ><span id="activity-dialog-category" class="tag"></span>
+        <h2 id="activity-dialog-title">Activity details</h2>
+        <p id="activity-dialog-meta"></p>
+        <p id="activity-dialog-description"></p>
+      </dialog>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <a class="brand brand-light" href="index.html"
+            ><img
+              src="assets/images/logo-placeholder.svg" alt=""width="42"height="42"/> <!--Logo-->
+            <span>JPG<span class="brand-subtitle">Student Organization</span></span>
+            </a
+          >
+          <p>Learning, leadership, and service.</p>
+        </div>
+        <div>
+          <h2>Explore</h2>
+          <a href="about.html">About</a><br /><a href="officers.html"
+            >Officers</a
+          ><br /><a href="activities.html">Activities</a><br /><a
+            href="news.html"
+            >News &amp; Updates</a
+          >
+        </div>
+        <div>
+          <h2>Contact</h2>
+         <a href="mailto:jpg@gmail.com">JPG</a>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        © <span data-year></span> Junior Programmers Guild
+      </div>
+    </footer>
+  </body>
+</html>
