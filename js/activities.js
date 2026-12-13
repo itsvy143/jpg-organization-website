@@ -2,49 +2,50 @@
   "use strict";
   const data = [
     {
-      title: "Leadership Development Seminar",
-      category: "Leadership",
-      status: "Upcoming",
-      image: "leadership",
-      date: "Date to be announced",
-      description:
-        "Sample seminar in communication, teamwork, and decision-making. Schedule and venue are placeholders.",
-    },
-    {
-      title: "Campus Clean-Up Drive",
-      category: "Community",
-      status: "Upcoming",
-      image: "community",
-      date: "Date to be announced",
-      description:
-        "Sample activity focused on caring for shared campus spaces.",
-    },
-    {
-      title: "Student Leadership Orientation",
-      category: "Orientation",
-      status: "Upcoming",
-      image: "assembly",
-      date: "Date to be announced",
-      description:
-        "Sample orientation for students interested in leadership and participation.",
-    },
-    {
-      title: "Community Outreach Program",
-      category: "Community",
-      status: "Completed",
-      image: "outreach",
-      date: "Sample completed listing",
-      description:
-        "Illustrative sample only; not a claim that this activity occurred.",
-    },
-    {
-      title: "Organizational General Assembly",
+      title: "JPG Booth Activities",
       category: "Organization",
       status: "Completed",
-      image: "assembly",
-      date: "Sample completed listing",
+      image: "jpg-booth.jpg",
+      imageAlt: "Students gathered at the JPG booth during a campus event.",
+      date: "Date to be confirmed",
+      description: "Activities presented at the JPG organization booth.",
+    },
+    {
+      title: "JPG Booth Games",
+      category: "Organization",
+      status: "Completed",
+      image: "activity1.jpg",
+      imageAlt: "A cup-toss game and activity materials at the JPG booth.",
+      date: "Date to be confirmed",
+      description: "Games held at the JPG organization booth.",
+    },
+    {
+      title: "ML Tournament",
+      category: "Organization",
+      status: "Completed",
+      image: "IT-Month.jpg",
+      imageAlt: "Students playing mobile games together at an indoor event.",
+      date: "Date to be confirmed",
+      description: "Highlight of the IT Month Celebration.",
+    },
+    {
+      title: "IT Month Celebration",
+      category: "Organization",
+      status: "Completed",
+      image: "it_month.jpg",
+      imageAlt: "Students gathered on a campus field for an IT Month activity.",
+      date: "December 1-4, 2026",
+      description: "Laro ng Lahi.",
+    },
+    {
+      title: "Mr. & Ms. EVSU CC 2026",
+      category: "Organization",
+      status: "Completed",
+      image: "mr_and_ms_evsu.jpg",
+      imageAlt: "Pageant participants posing in formal attire with awards.",
+      date: "Date to be confirmed",
       description:
-        "Illustrative sample gathering; replace with verified details.",
+        "JPG Male Representative won as Mr. EVSU CC 2026, while the Female Representative as 2nd Runner-up.",
     },
   ];
   const $ = (id) => document.getElementById(id),
@@ -82,8 +83,10 @@
       .map(
         (x) =>
           '<article class="activity-card"><img src="assets/activities/' +
-          x.image +
-          '.svg" alt=""><span class="tag">' +
+          esc(x.image) +
+          '" alt="' +
+          esc(x.imageAlt) +
+          '"><span class="tag">' +
           esc(x.category) +
           " · " +
           esc(x.status) +
@@ -100,7 +103,7 @@
     empty.hidden = found.length > 0;
     $("activity-count").textContent =
       found.length +
-      " sample " +
+      " " +
       (found.length === 1 ? "activity" : "activities") +
       " shown";
   }
